@@ -1,0 +1,141 @@
+{
+  "description": "Ordered error classification and retry-abort rules for pi_run.py (override path via PI_WORKER_ERROR_PATTERNS). First matching rule wins; rules with abort_retry=true stop Pi auto-retry immediately.",
+  "rules": [
+    {
+      "kind": "authentication",
+      "abort_retry": true,
+      "note": "Invalid/missing/expired API keys or tokens across OpenAI, Anthropic, Gemini, Bedrock, OpenRouter, etc.",
+      "patterns": [
+        "\\b401\\b",
+        "\\bunauthorized\\b",
+        "authentication[_ .-]?(?:error|failed)",
+        "invalid[_ .-]?api[_ .-]?key",
+        "invalid[_ .-]?x-api-key",
+        "incorrect api key",
+        "api[_ .-]?key[_ .-]?not[_ .-]?valid",
+        "\\bapi_key_invalid\\b",
+        "unrecognizedclientexception",
+        "expiredtokenexception",
+        "invalid[_ .-]?auth(?:entication)?[_ .-]?token"
+      ]
+    },
+    {
+      "kind": "billing",
+      "abort_retry": true,
+      "note": "Quota exhaustion, zero balance, or unpaid account (must precede rate_limit so 429 insufficient_quota aborts fast).",
+      "patterns": [
+        "\\b402\\b",
+        "payment required",
+        "insufficient[_ .-]?quota",
+        "insufficient[_ .-]?balance",
+        "insufficient[_ .-]?credits?",
+        "credit balance is too low",
+        "billing[_ .-]?hard[_ .-]?limit",
+        "exceeded your current quota",
+        "\\barrearage\\b",
+        "allocationquota",
+        "account.*(?:overdue|arrears|suspended|frozen)",
+        "余额不足|欠费"
+      ]
+    },
+    {
+      "kind": "model_access",
+      "abort_retry": true,
+      "note": "Model unavailable, missing plan/subscription permission, region block, or IAM/API 403.",
+      "patterns": [
+        "\\baccessdeniedexception\\b",
+        "\\bpermission_denied\\b",
+        "\\b403\\b.*(?:forbidden|permission|access|model|region|country)",
+        "(?:api|model|iam|provider|request).*\\bpermission[_ .-]?denied\\b",
+        "\\bpermission_error\\b",
+        "model[_ .-]?not[_ .-]?found",
+        "does not exist or you do not have access",
+        "no endpoints found",
+        "unsupported[_ .-]?country",
+        "not[_ .-]?supported[_ .-]?in[_ .-]?your[_ .-]?region",
+        "user location is not supported",
+        "subscription.*(?:access|permission|plan|tier)",
+        "plan.*(?:not|no).*(?:access|permission|support)",
+        "(?:error\\s*)?code[\"']?\\s*[:=]?\\s*[\"']?1311\\b",
+        "套餐.*权限"
+      ]
+    },
+    {
+      "kind": "context_length",
+      "abort_retry": true,
+      "note": "Input/context window exceeded (Pi normally handles overflow via compaction rather than retry).",
+      "patterns": [
+        "context[_ .-]?length[_ .-]?exceeded",
+        "maximum context length",
+        "prompt is too long",
+        "exceeds the maximum number of tokens",
+        "token limit exceeded",
+        "input.*is too long"
+      ]
+    },
+    {
+      "kind": "content_policy",
+      "abort_retry": true,
+      "note": "Safety or usage policy refusal.",
+      "patterns": [
+        "content[_ .-]?policy[_ .-]?violation",
+        "\\bcontent_filter\\b",
+        "\\bprohibited_content\\b",
+        "blocked by.*safety",
+        "safety[_ .-]?filter"
+      ]
+    },
+    {
+      "kind": "filesystem_permission",
+      "abort_retry": false,
+      "note": "Local OS file/process permission errors.",
+      "patterns": [
+        "\\bEPERM\\b",
+        "\\bEACCES\\b",
+        "errno 13",
+        "permission denied",
+        "access is denied",
+        "拒绝访问"
+      ]
+    },
+    {
+      "kind": "tool_environment",
+      "abort_retry": false,
+      "note": "Missing local shell or tool executable.",
+      "patterns": [
+        "No (?:bash|PowerShell)",
+        "\\bENOENT\\b",
+        "tool.*not found"
+      ]
+    },
+    {
+      "kind": "rate_limit",
+      "abort_retry": false,
+      "note": "Transient throttling or upstream overload; allow Pi auto-retry backoff.",
+      "patterns": [
+        "\\b429\\b",
+        "\\b529\\b",
+        "rate[_ .-]?limit",
+        "too many requests",
+        "\\bresource[_ .-]?exhausted\\b",
+        "overloaded[_ .-]?error",
+        "throttlingexception"
+      ]
+    },
+    {
+      "kind": "network",
+      "abort_retry": false,
+      "note": "Transient transport or gateway errors; allow Pi auto-retry backoff.",
+      "patterns": [
+        "\\bECONN\\w*\\b",
+        "\\bENOTFOUND\\b",
+        "\\bETIMEDOUT\\b",
+        "fetch failed",
+        "socket hang up",
+        "\\bnetwork\\b",
+        "timed? ?out",
+        "\\b50[234]\\b"
+      ]
+    }
+  ]
+}

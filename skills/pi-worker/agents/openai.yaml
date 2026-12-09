@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pi Worker"
+  short_description: "Delegate a bounded subtask to Pi and independently review the result"
+policy:
+  allow_implicit_invocation: false
