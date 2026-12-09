@@ -7,7 +7,7 @@ A collection of lightweight, harness-agnostic [Agent Skills](https://agentskills
 | Skill | Invocation | Description | Requirements |
 | --- | --- | --- | --- |
 | [`pi-worker`](skills/pi-worker/SKILL.md) | Explicit only | Delegate bounded implementation or investigation subtasks to [Pi](https://pi.dev) in an isolated context, then independently review the diff and evidence. | Python 3.10+ (stdlib only), `pi` CLI |
-| [`init-git-identity`](skills/init-git-identity/SKILL.md) | Model or explicit | Initialize repo-local Git `user.name` / `user.email` from `gh` or explicit input, defaulting to a GitHub noreply email without touching global Git config. | `git`, optional `gh` CLI |
+| [`init-git-identity`](skills/init-git-identity/SKILL.md) | Explicit only | Initialize repo-local Git `user.name` / `user.email` from `gh` or explicit input, defaulting to a GitHub noreply email without touching global Git config. | `git`, optional `gh` CLI |
 
 ## Installation
 
@@ -64,7 +64,9 @@ Safely configures repository-local Git commit identity (`.git/config`) so person
 ├── .gitignore
 └── skills/
     ├── init-git-identity/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── agents/
+    │       └── openai.yaml
     └── pi-worker/
         ├── SKILL.md
         ├── agents/

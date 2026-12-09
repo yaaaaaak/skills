@@ -1,10 +1,7 @@
 ---
 name: init-git-identity
-description: >-
-  Initialize repo-local Git author/committer identity from GitHub CLI (gh) or
-  explicit input, defaulting to a GitHub noreply email. Use when setting up
-  local git user.name/user.email, isolating a repo from global Git identity, or
-  configuring anonymous GitHub commit emails.
+description: Initialize repo-local Git author/committer identity from GitHub CLI (gh) or explicit input, defaulting to a GitHub noreply email.
+disable-model-invocation: true
 ---
 
 # Init Git Identity

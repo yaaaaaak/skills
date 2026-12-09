@@ -1,0 +1,5 @@
+interface:
+  display_name: "Init Git Identity"
+  short_description: "Initialize repo-local Git identity from gh or explicit input with a noreply email"
+policy:
+  allow_implicit_invocation: false
