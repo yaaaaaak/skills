@@ -101,6 +101,9 @@ elif mode == "retry_recovered":
     }})
     emit({"type": "agent_settled"})
 elif mode == "hang_with_child":
+    emit({"type": "message_start", "message": {
+        "role": "assistant", "provider": "mock-provider", "model": "mock-model",
+    }})
     pid_file = pathlib.Path(os.environ["CHILD_PID_FILE"])
     child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
     pid_file.write_text(str(child.pid), encoding="utf-8")
@@ -302,6 +305,8 @@ class PiRunTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertFalse(data["ok"])
         self.assertEqual(data["error_kind"], "timeout")
+        self.assertEqual(data["provider"], "mock-provider")
+        self.assertEqual(data["model"], "mock-model")
         self.assertTrue(pid_file.is_file())
         child_pid = int(pid_file.read_text(encoding="utf-8").strip())
         time.sleep(0.3)

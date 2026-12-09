@@ -597,6 +597,11 @@ def run_worker(args: argparse.Namespace) -> tuple[dict, int]:
             elif kind == "tool_execution_end" and ev.get("isError"):
                 tool_errors += 1
                 last_tool_error = content_text(ev.get("result", {}).get("content"))[:400]
+            elif kind == "message_start":
+                msg = ev.get("message") or {}
+                if msg.get("role") == "assistant":
+                    provider = msg.get("provider") or provider
+                    model = msg.get("model") or model
             elif kind == "message_end":
                 if not tracked_session_file:
                     tracked_session_file = save_meta()

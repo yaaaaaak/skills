@@ -31,7 +31,7 @@ python -X utf8 "<skill-dir>/scripts/pi_run.py" --cwd "<abs-cwd>" --mode read-onl
 python -X utf8 "<skill-dir>/scripts/pi_run.py" --cwd "<abs-cwd>" --session "<session.jsonl>" --prompt "<failure evidence and fix request>"
 ```
 
-Useful optional flags: `--attach <abs-file>` (repeatable; passes `@file` for screenshots/reference files), `--out-dir <dir>` (default: unique temp dir), `--timeout <sec>` (default `900`), `--idle-timeout <sec>` (default `240`), `--skill <abs-path>` (repeatable; never pass `pi-worker`), `--trust-project` (default `--no-approve`), `--keep-mcp` (default disables MCP on Pi 1.x+).
+Useful optional flags: `--attach <abs-file>` (repeatable; passes `@file` for screenshots/reference files), `--timeout <sec>` (default `900`), `--idle-timeout <sec>` (default `240`), `--skill <abs-path>` (repeatable; never pass `pi-worker`), `--trust-project` (default `--no-approve`), `--keep-mcp` (default disables MCP on Pi 1.x+), `--out-dir <dir>` (omit by default so runs use `PI_WORKER_RUNS_DIR` or a unique temp dir; pass only when a specific path is requested).
 
 ## Concurrency
 
